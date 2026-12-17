@@ -1,8 +1,8 @@
 
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { use, useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
@@ -55,10 +55,13 @@ type CourseReport = {
   }[];
 };
 
-export default function StudentProfilePage() {
-  const params = useParams();
+export default function StudentProfilePage({
+  params,
+}: {
+  params: Promise<{ studentId: string }>;
+}) {
+  const { studentId } = use(params);
   const router = useRouter();
-  const studentId = params.studentId as string;
 
   const [student, setStudent] = useState<Student | null>(null);
   const [reports, setReports] = useState<CourseReport[]>([]);
